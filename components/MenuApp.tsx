@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, MapPin } from "lucide-react";
 import {
   categories,
   menu,
@@ -144,6 +146,28 @@ export function MenuApp({ table }: { table: number | null }) {
 
   return (
     <div className="min-h-screen bg-cream text-ink overflow-hidden">
+      <Link
+        href="/outlets"
+        className="group block border-b border-ink/10 bg-cream-dark/80 transition-colors hover:bg-cream-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-saffron"
+      >
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+          <span className="flex min-w-0 items-center gap-2 text-xs font-semibold text-ink sm:text-[0.8125rem]">
+            <MapPin
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0 text-saffron"
+            />
+            <span className="truncate">Our Outlets &amp; Varieties</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-forest">
+            <span>2 locations</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </span>
+        </div>
+      </Link>
+
       <div className="sticky top-0 z-30">
         <Header
           search={search}
